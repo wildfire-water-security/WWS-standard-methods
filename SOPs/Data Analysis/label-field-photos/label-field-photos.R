@@ -27,7 +27,7 @@
 
 #step 1: load photo info and site visit info -------
   photo_dir <- file.path(box_drive(),"Wildfire_Water_Security/02_Nodes/01_Empirical/06_Projects/LSCS-streambed-soil-leaching/photos/soil-sampling-20261103/drop-folder")
-  field_notes <- read.csv("../WWS-Node1-LSCS-streambed-soil-leaching/data/metadata/fieldnotes/LSCS-SS-fieldnotes-20261103.csv")
+  field_notes <- read.csv("../WWS-Node1-LSCS-streambed-soil-leaching/data/metadata/fieldnotes/LSCS-SS-fieldnotes-20261103-04.csv")
 
   #ensure field notes has a datetime column with site visit time and site column
     field_notes <- field_notes %>% mutate(datetime = as.POSIXct(paste(Date, Time, sep=" "), format="%Y%m%d %H%M", tz="Etc/GMT+8"),
@@ -53,5 +53,5 @@
                                       date_char = strftime(datetime, format="%Y%m%d_%H%M%S"),
                                       new_name = paste0(site, "_", date_char, ".", ext))
 
-  save_loc <- file.path(box_drive(),"Wildfire_Water_Security/02_Nodes/01_Empirical/06_Projects/LSCS-streambed-soil-leaching/photos/soil-sampling-20261103/SWI")
+  save_loc <- file.path(box_drive(),"Wildfire_Water_Security/02_Nodes/01_Empirical/06_Projects/LSCS-streambed-soil-leaching/photos/soil-sampling-20261103/PEA")
   file.copy(rename_files$SourceFile, file.path(save_loc, rename_files$new_name)) #copy over so we don't lose photos

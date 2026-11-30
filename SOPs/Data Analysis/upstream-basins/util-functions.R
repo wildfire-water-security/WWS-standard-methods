@@ -290,7 +290,7 @@ query_basins <- function(snap_sites, region, study_code, data_wd, temp_dir){
   sites$long <- coords[,1]
 
   basin_output <- tempdir()
-  basins <- pbapply::lapply(1:nrow(sites), function(x){
+  basins <- lapply(1:nrow(sites), function(x){
     result <- delineate_basin(sites$lat[x], sites$long[x], region)
 
     saveRDS(result, file.path(basin_output, paste0(sites$siteID[x], ".rds")))
@@ -357,9 +357,9 @@ get_flow_stats <- function(feature, region, stat_groups = c("LFS","PFS", "FDS"),
   )
 
   #get into a nice table
-  scenario_table <- map_dfr(flow_est, function(s){
-    map_dfr(s$regressionRegions, function(r){
-      map_dfr(r$results, function(x){
+  scenario_table <- purrr::map_dfr(flow_est, function(s){
+    purrr::map_dfr(s$regressionRegions, function(r){
+      purrr::map_dfr(r$results, function(x){
         tibble(
           statistic_group = s$statisticGroupName,
           region = r$name,
@@ -448,7 +448,7 @@ get_basin_characteristics <- function(del, bc_labels = NULL){
     body = request_body
   )
 
-  bc_table <- map_dfr(bc, function(s) {
+  bc_table <- purrr::map_dfr(bc, function(s) {
     tibble(
       parameter = s$name,
       code = s$code,

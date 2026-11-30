@@ -82,15 +82,15 @@ You will also need the following R packages, so install them now if you haven't 
 
 Here you'll provide the information needed to run the workflow. This includes:
 
--   `site_csv`: the file path to the `.csv` with the site information or a `data.frame` with site data. The table needs to have the following columns at a minimum:
-    -   `siteID`: the site name
-    -   `locality`: the stream name or site name
-    -   `latitude`: latitude of site
-    -   `longitude`: longitude of site
--   `data_wd`: the file path where you want all the spatial data saved (e.g., `data/spatial-data`)
--   `study_code`: the study code associated with the sites, this is used for naming files
--   `huc_code`: the HUC number for the basin encompassing all your sites, this is used for grabbing stream data
--   `region`: the two digit state or region code associated with the sites.
+- `site_csv`: the file path to the `.csv` with the site information or a `data.frame` with site data. The table needs to have the following columns at a minimum:
+  - `siteID`: the site name
+  - `locality`: the stream name or site name
+  - `latitude`: latitude of site
+  - `longitude`: longitude of site
+- `data_wd`: the file path where you want all the spatial data saved (e.g., `data/spatial-data`)
+- `study_code`: the study code associated with the sites, this is used for naming files
+- `huc_code`: the HUC number for the basin encompassing all your sites, this is used for grabbing stream data
+- `region`: the two digit state or region code associated with the sites.
 
 ```{r}
 site_csv <- "SOPs/Analysis/upstream-basins/example-data/example-sites.csv"
@@ -104,9 +104,9 @@ region <- "OR"
 
 First we'll download and save the layers needed to ensure our points are ready for StreamStats:
 
--   NHDplus stream flowlines (`.gpkg`): used to check our sites and basins
--   Streamgrid raster (`.tif`): used by StreamStats to perform basin delineations
--   A geopackage (`.gpkg`) of the sites for future use
+- NHDplus stream flowlines (`.gpkg`): used to check our sites and basins
+- Streamgrid raster (`.tif`): used by StreamStats to perform basin delineations
+- A geopackage (`.gpkg`) of the sites for future use
 
 Then we'll snap our sites to the StreamStats streamgrid which is used for basin delineations. All these steps can be accomplished with the `pre_streamstats` function.
 
@@ -121,10 +121,10 @@ snap_sites <- prep_streamstats(site_csv = site_csv,
 
 Once the points have been snapped, it is important to manually check them. The stream grid does not always line up with the NHDplus streams or snapping may have moved a site to wrong stream. It is **highly** recommended to load the following layers into a GIS program of your choice (like QGIS) and check each point. I would recommend loading the following layers into GIS:
 
--   `*-streamstats-grid.tif`
--   `*-nhd-streams.gpkg`
--   `*-sites_adj.gpkg`
--   `snapped-*-sites.gpkg`
+- `*-streamstats-grid.tif`
+- `*-nhd-streams.gpkg`
+- `*-sites_adj.gpkg`
+- `snapped-*-sites.gpkg`
 
 If there are points that need to be adjusted, edit the `*-sites_adj.gpkg` shapefile.
 
@@ -182,10 +182,10 @@ get_basic_metrics(data_wd, basins, huc_code, layers="elev")
 
 If you have a different raster you want to use, you can do that manually using the `calc_basin_metrics` function to get the average elevation across each upstream area. The function takes four arguments:
 
--   `data` Either a file path to a raster (`.tif`, `.tiff`, or `.aig`) or a `spatRaster` object.
--   `data_name` A character description of the data layer, used as the column name for the output `data.frame`.
--   `basins` An object of class `sf` containing the StreamStats basins, likely an output from `get_streamstats` or the file path to a directory with the basin files saved as `.shp` or `.gpkg` files.
--   `calc` Function used to summarise the `data` layer, options include: mean, min, max, sum, isNA, notNA, percent.
+- `data` Either a file path to a raster (`.tif`, `.tiff`, or `.aig`) or a `spatRaster` object.
+- `data_name` A character description of the data layer, used as the column name for the output `data.frame`.
+- `basins` An object of class `sf` containing the StreamStats basins, likely an output from `get_streamstats` or the file path to a directory with the basin files saved as `.shp` or `.gpkg` files.
+- `calc` Function used to summarise the `data` layer, options include: mean, min, max, sum, isNA, notNA, percent.
 
 Since we already have the dataset downloaded, we'll use elevation again.
 
