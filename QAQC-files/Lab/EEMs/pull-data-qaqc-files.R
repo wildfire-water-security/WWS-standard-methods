@@ -3,7 +3,7 @@
 # specify the project to create files for
   #note: currently only option is "WWS_200nm-800nm"
   method <- "WWS_200nm-800nm"
-  project <- "3_WWS" #the name of the aqualog folder with the data
+  project <- "3_WWS" #the name of the Aqualog folder with the data
 
 #step 0: load libraries/functions ------
   library(eemanalyzeR)
