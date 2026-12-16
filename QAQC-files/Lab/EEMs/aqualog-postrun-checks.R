@@ -18,12 +18,9 @@ get_aqualog_path <- function(){
   stop("Path couldn't be found, please check that Box Drive is running on the computer")
 }
 
-# Manually set the working directory
-setwd(get_aqualog_path())
-
 # Name the directories you want to process
 process_dirs <- file.path(
-  getwd(),
+  get_aqualog_path(),
   "instrument-exports",
   "12_LSCS",
   c(
