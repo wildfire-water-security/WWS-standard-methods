@@ -7,17 +7,23 @@
 
 library(eemanalyzeR)
 
-#make mdl file for eemanalyzeR
-create_mdl("QAQC-files/Lab/EEMs/long-term-standards/blanks",
-           recursive = TRUE, type="eem", iblank="_blank")
+method <- "WWS_200nm-800nm"
 
-create_mdl("QAQC-files/Lab/EEMs/long-term-standards/blanks",
-           recursive = TRUE, type="abs", iblank="_blank")
+#make mdl file for eemanalyzeR
+create_mdl(file.path("QAQC-files/Lab/EEMs/long-term-standards", method, "blank"),
+           method =method,
+           recursive = TRUE, type="eem")
+
+create_mdl(file.path("QAQC-files/Lab/EEMs/long-term-standards", method, "blank"),
+           method =method,
+           recursive = TRUE, type="abs")
 
 
 #make std file for eemanalyzeR
-create_std("QAQC-files/Lab/EEMs/long-term-standards/tea-standards", recursive = TRUE,
-           type="eem", iblank="_blank", abs_pattern="Abs")
+create_std(file.path("QAQC-files/Lab/EEMs/long-term-standards", method, "tea-std"),
+           method = method,,abs_pattern = "ABS",
+           recursive = TRUE, type="eem")
 
-create_std("QAQC-files/Lab/EEMs/long-term-standards/tea-standards", recursive = TRUE,
-           type="abs", abs_pattern="Abs")
+create_std(file.path("QAQC-files/Lab/EEMs/long-term-standards", method, "tea-std"),
+           method = method,abs_pattern = "ABS",
+           recursive = TRUE, type="abs")
